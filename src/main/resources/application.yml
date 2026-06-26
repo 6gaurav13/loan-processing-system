@@ -1,0 +1,41 @@
+spring:
+  application:
+    name: loan-processing-system
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/loan_db
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      acks: all
+      retries: 3
+
+server:
+  port: 8080
+
+loan:
+  kafka:
+    notification-topic: loan-notification-events
+    notification-partitions: 3
+    notification-replicas: 1
+  logging:
+    car:
+      file-directory: logs/car-loans
+
+logging:
+  level:
+    com.loan: INFO
+    org.springframework.kafka: WARN
